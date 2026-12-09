@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #1286f1;
+  --accent: #ff5c28;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  @apply bg-slate-50 text-gray-900;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Syne', sans-serif;
+}
+
+/* Smooth page transitions */
+.page-enter {
+  animation: fadeSlide 0.3s ease both;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Tool card hover glow */
+.tool-card:hover {
+  box-shadow: 0 0 0 2px var(--brand), 0 8px 32px rgba(18,134,241,0.15);
+}
+
+/* Drop zone pulse */
+@keyframes pulseBorder {
+  0%, 100% { border-color: #1286f1; }
+  50%       { border-color: #50c2ff; }
+}
+.drop-active {
+  animation: pulseBorder 1s ease-in-out infinite;
+}
+
+
+@media (max-width: 900px) {
+  /* Footer grid 2 columns */
+  div[style*="gridTemplateColumns: 2fr 1fr 1fr 1fr"] {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Footer grid 1 column */
+  div[style*="gridTemplateColumns: 2fr 1fr 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
